@@ -1,0 +1,86 @@
+version: "3.8"
+
+services:
+  healthchecks-fe2131art:
+    image: healthchecks/healthchecks:v5.0.3
+    container_name: healthchecks-fe2131art
+    restart: unless-stopped
+    volumes:
+      # /data is the image's own data directory (the Dockerfile
+      # creates it and chowns it to the hc user). The SQLite
+      # database lives here as /data/hc.sqlite (see DB_NAME
+      # below), so checks, users and ping history persist across
+      # restarts. Mounting an empty TOS data folder hides
+      # nothing: /data ships empty in the image.
+      - /Volume1/DockerAppData/healthchecks-fe2131art/data:/data
+    # Web UI only (gunicorn listens on GUNICORN_PORT, default
+    # 8000). The SMTP listener for email-based pings is not
+    # enabled: SMTPD_PORT is unset by design and no SMTP port is
+    # published (the single-port policy, same as Jenkins' agent
+    # port in #18 and OneDev's SSH port in #19). A user who needs
+    # email pings can set SMTPD_PORT and publish the port
+    # themselves.
+    ports:
+      - "18100:8000"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      # DEBUG defaults to True upstream: never run a Healthchecks
+      # instance in production with debug mode on, so it is
+      # switched off explicitly here.
+      - DEBUG=False
+      # Single container with SQLite (the image default): no
+      # external database. DB_NAME points the SQLite file into
+      # the mounted /data volume.
+      - DB=sqlite
+      - DB_NAME=/data/hc.sqlite
+      # ALLOWED_HOSTS defaults to the SITE_ROOT domain
+      # (localhost), which would answer 400 to the NAS IP. "*" is
+      # the documented way to accept the NAS address on a LAN
+      # install; the /health probe skips the host check either
+      # way. The ping URLs shown in the UI are built from
+      # SITE_ROOT below; adjust it in this file if you reach the
+      # instance under a different host.
+      - ALLOWED_HOSTS=*
+      - SITE_ROOT=http://localhost:18100
+      # No SECRET_KEY is set: the upstream default ("---")
+      # applies. No baked-in secret. The .lang tells the user to
+      # set a unique SECRET_KEY here if the instance is exposed
+      # beyond the local network.
+      # No EMAIL_HOST is set: outbound email alerts need SMTP
+      # settings (EMAIL_HOST, EMAIL_HOST_USER,
+      # EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL) added here.
+      # Without them, use webhooks or other integrations.
+      # REGISTRATION_OPEN stays at its upstream default (True),
+      # but note what Sign up actually does: it emails the user
+      # a login link, so with no SMTP configured the signup POST
+      # fails (verified live: 500 without EMAIL_HOST, 200 with
+      # it — see research/terramaster-apps-21.md). The first
+      # account is therefore created either by configuring SMTP
+      # and using Sign up, or with manage.py createsuperuser
+      # inside the container, as the upstream docs describe.
+      # There is no default password either way.
+    # No user: line. The image runs as its own system user "hc"
+    # by design (USER hc in the Dockerfile; /data is chowned to
+    # it), the same reasoning as Gitea #5 / Stirling-PDF #6 /
+    # Linkding #8: do not force a user the image was not designed
+    # for.
+    healthcheck:
+      # The image ships its own HEALTHCHECK (./fetchstatus.py,
+      # which GETs /health — the endpoint that tests the database
+      # connection and skips the ALLOWED_HOSTS check), repeated
+      # here with the pipeline's usual timings so the probe is
+      # visible in the package. /health answers 200 as soon as
+      # gunicorn is up, before any login, so a fresh install
+      # reports healthy right away (verified live, see
+      # research/terramaster-apps-21.md). The start_period is
+      # generous: the first boot runs the database migrations.
+      test: ["CMD-SHELL", "./fetchstatus.py >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+x-app-meta:
+  web:
+    port: 18100
+    protocol: http

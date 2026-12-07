@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Healthchecks TOS 7 Docker application.
+# File name MUST be: healthchecks.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks 是一款开源的定时任务监控服务，用于监听 cron 任务、备份脚本和计划任务发来的 HTTP“ping”，并在某项任务未按时签到时发出提醒。基于 Healthchecks 官方 Docker 镜像（BSD-3-Clause 许可证）打包。单个容器配合 SQLite 数据库运行，无需外部数据库。没有默认账户：网页界面中的 Sign up 会通过邮件发送登录链接，因此需要在应用配置中填写可用的 SMTP 设置。如果没有 SMTP，请改为在容器内运行 manage.py createsuperuser 创建第一个账户。邮件提醒同样需要 SMTP 设置；未配置时请使用 Webhook 或其他集成。密钥使用上游默认值：如果将此实例暴露到本地网络之外，请在配置中设置唯一的 SECRET_KEY。"
+
+[zh-hk]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks 是一款開源的定時任務監控服務，用於監聽 cron 任務、備份指令碼和計劃任務發來的 HTTP「ping」，並在某項任務未按時簽到時發出提醒。基於 Healthchecks 官方 Docker 映像（BSD-3-Clause 授權）打包。單個容器配合 SQLite 數據庫運行，無需外部數據庫。沒有預設帳戶：網頁介面中的 Sign up 會通過郵件發送登錄連結，因此需要在應用配置中填寫可用的 SMTP 設定。如果沒有 SMTP，請改為在容器內執行 manage.py createsuperuser 建立第一個帳戶。郵件提醒同樣需要 SMTP 設定；未配置時請使用 Webhook 或其他整合。密鑰使用上游預設值：如果將此實例暴露到本地網絡之外，請在配置中設定唯一的 SECRET_KEY。"
+
+[en-us]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks is an open-source cron job monitoring service. It listens for HTTP \"pings\" from your cron jobs, backup scripts and scheduled tasks, and alerts you when a check-in does not arrive on schedule. Packaged from the official Healthchecks Docker image (BSD-3-Clause license). It runs in a single container with a SQLite database, so no external database is needed. There is no default account: Sign up in the web UI emails you a login link, so it needs working SMTP settings in the app configuration. Without SMTP, create the first account with manage.py createsuperuser inside the container instead. Email alerts also need SMTP settings; without them, use webhooks or other integrations. The secret key is the upstream default: set a unique SECRET_KEY in the configuration if you expose this instance beyond your local network."
+
+[ko-kr]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks는 오픈소스 cron 작업 모니터링 서비스입니다. cron 작업, 백업 스크립트, 예약 작업에서 보내는 HTTP “ping”을 수신하고, 체크인이 예정대로 도착하지 않으면 알려줍니다. 공식 Healthchecks Docker 이미지(BSD-3-Clause 라이선스)를 기반으로 패키징되었습니다. 단일 컨테이너와 SQLite 데이터베이스로 동작하므로 외부 데이터베이스가 필요 없습니다. 기본 계정은 없습니다. 웹 UI의 Sign up은 로그인 링크를 이메일로 보내므로 앱 설정에 동작하는 SMTP 설정이 필요합니다. SMTP가 없으면 컨테이너 안에서 manage.py createsuperuser로 첫 계정을 만드세요. 이메일 알림에도 SMTP 설정이 필요하며, 설정하지 않은 경우 웹훅이나 다른 연동을 사용하세요. 비밀 키는 업스트림 기본값입니다. 이 인스턴스를 로컬 네트워크 밖으로 노출한다면 설정에 고유한 SECRET_KEY를 지정하세요."
+
+[ja-jp]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks はオープンソースの cron ジョブ監視サービスです。cron ジョブ、バックアップスクリプト、定期タスクから送られる HTTP「ping」を受け取り、チェックインが予定どおり届かないときに知らせます。公式 Healthchecks Docker イメージ（BSD-3-Clause ライセンス）を基にパッケージ化しました。単一コンテナ＋SQLite データベースで動作するため、外部データベースは不要です。既定のアカウントはありません。Web UI の Sign up はログインリンクをメールで送るため、アプリ設定に動作する SMTP 設定が必要です。SMTP が無い場合は、代わりにコンテナ内で manage.py createsuperuser を実行して最初の アカウントを作成してください。メール通知にも SMTP 設定が必要です。未設定の場合は Webhook や他の連携を使ってください。秘密鍵は上流の既定値です。ローカルネットワークの外に公開する場合は、設定に一意の SECRET_KEY を指定してください。"
+
+[de-de]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks ist ein Open-Source-Dienst zur Überwachung von Cron-Jobs. Er empfängt HTTP-„Pings“ von Ihren Cron-Jobs, Backup-Skripten und geplanten Aufgaben und warnt Sie, wenn ein Check-in nicht planmäßig eintrifft. Paketiert aus dem offiziellen Healthchecks-Docker-Image (BSD-3-Clause-Lizenz). Läuft in einem einzigen Container mit einer SQLite-Datenbank, sodass keine externe Datenbank nötig ist. Es gibt kein Standardkonto: „Sign up“ in der Web-UI sendet Ihnen per E-Mail einen Anmeldelink und benötigt daher funktionierende SMTP-Einstellungen in der App-Konfiguration. Ohne SMTP legen Sie das erste Konto stattdessen mit manage.py createsuperuser im Container an. Auch E-Mail-Benachrichtigungen benötigen SMTP-Einstellungen; ohne sie nutzen Sie Webhooks oder andere Integrationen. Der geheime Schlüssel ist der Upstream-Standardwert: Legen Sie einen eindeutigen SECRET_KEY in der Konfiguration fest, wenn Sie diese Instanz über Ihr lokales Netzwerk hinaus freigeben."
+
+[fr-fr]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks est un service open source de surveillance des tâches cron. Il écoute les « pings » HTTP envoyés par vos tâches cron, scripts de sauvegarde et tâches planifiées, et vous alerte lorsqu'un check-in n'arrive pas à l'heure prévue. Package créé à partir de l'image Docker officielle de Healthchecks (licence BSD-3-Clause). Il fonctionne dans un seul conteneur avec une base de données SQLite, sans base de données externe. Il n'y a pas de compte par défaut : « Sign up » dans l'interface web vous envoie un lien de connexion par e-mail et nécessite donc des paramètres SMTP fonctionnels dans la configuration de l'application. Sans SMTP, créez le premier compte avec manage.py createsuperuser dans le conteneur. Les alertes par e-mail nécessitent aussi des paramètres SMTP ; sans eux, utilisez des webhooks ou d'autres intégrations. La clé secrète est la valeur par défaut de l'amont : définissez un SECRET_KEY unique dans la configuration si vous exposez cette instance au-delà de votre réseau local."
+
+[it-it]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks è un servizio open source di monitoraggio dei cron job. Riceve i \"ping\" HTTP dai cron job, dagli script di backup e dalle attività pianificate, e avvisa quando un check-in non arriva nei tempi previsti. Pacchetto basato sull'immagine Docker ufficiale di Healthchecks (licenza BSD-3-Clause). Funziona in un unico container con un database SQLite, senza bisogno di un database esterno. Non c'è un account predefinito: Sign up nell'interfaccia web invia un link di accesso via email, quindi richiede impostazioni SMTP funzionanti nella configurazione dell'app. Senza SMTP, crea il primo account con manage.py createsuperuser dentro il container. Anche gli avvisi via email richiedono impostazioni SMTP; in loro assenza, usa webhook o altre integrazioni. La chiave segreta è il valore predefinito upstream: imposta un SECRET_KEY univoco nella configurazione se esponi questa istanza al di fuori della tua rete locale."
+
+[es-es]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks es un servicio de código abierto para monitorizar trabajos cron. Escucha los «pings» HTTP de tus trabajos cron, scripts de copia de seguridad y tareas programadas, y te avisa cuando un check-in no llega a tiempo. Empaquetado a partir de la imagen Docker oficial de Healthchecks (licencia BSD-3-Clause). Funciona en un solo contenedor con una base de datos SQLite, sin necesidad de base de datos externa. No hay cuenta predeterminada: Sign up en la interfaz web te envía un enlace de inicio de sesión por correo, así que necesita ajustes SMTP que funcionen en la configuración de la aplicación. Sin SMTP, crea la primera cuenta con manage.py createsuperuser dentro del contenedor. Las alertas por correo también necesitan ajustes SMTP; sin ellos, usa webhooks u otras integraciones. La clave secreta es el valor predeterminado original: define un SECRET_KEY único en la configuración si expones esta instancia fuera de tu red local."
+
+[hu-hu]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "A Healthchecks nyílt forráskódú cron-feladat figyelő szolgáltatás. HTTP „pingeket” fogad a cron-feladatoktól, biztonsági mentési szkriptektől és ütemezett feladatoktól, és riaszt, ha egy bejelentkezés nem érkezik meg időben. A hivatalos Healthchecks Docker-kép (BSD-3-Clause licenc) alapján csomagolva. Egyetlen tárolóban fut SQLite adatbázissal, így nincs szükség külső adatbázisra. Nincs alapértelmezett fiók: a webes felületen a Sign up e-mailben küld bejelentkezési hivatkozást, ezért működő SMTP-beállítások kellenek az alkalmazás konfigurációjában. SMTP nélkül hozza létre az első fiókot a tárolón belül a manage.py createsuperuser paranccsal. Az e-mail riasztásokhoz is SMTP-beállítások kellenek; nélkülük használjon webhookot vagy más integrációkat. A titkos kulcs az upstream alapértelmezett értéke: állítson be egy egyedi SECRET_KEY értéket a konfigurációban, ha ezt a példányt a helyi hálózaton kívül is elérhetővé teszi."
+
+[pl-pl]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks to usługa monitorowania zadań cron o otwartym kodzie źródłowym. Nasłuchuje „pingów” HTTP wysyłanych przez zadania cron, skrypty kopii zapasowych i zadania zaplanowane oraz powiadamia, gdy meldunek nie nadejdzie zgodnie z harmonogramem. Spakietowana z oficjalnego obrazu Docker Healthchecks (licencja BSD-3-Clause). Działa w jednym kontenerze z bazą danych SQLite, więc zewnętrzna baza danych nie jest potrzebna. Nie ma domyślnego konta: Sign up w interfejsie webowym wysyła łącze logowania e-mailem, więc wymaga działających ustawień SMTP w konfiguracji aplikacji. Bez SMTP utwórz pierwsze konto poleceniem manage.py createsuperuser wewnątrz kontenera. Powiadomienia e-mail również wymagają ustawień SMTP; bez nich korzystaj z webhooków lub innych integracji. Klucz tajny ma wartość domyślną upstream: ustaw unikalny SECRET_KEY w konfiguracji, jeśli udostępniasz tę instancję poza sieć lokalną."
+
+[tr-tr]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks, açık kaynaklı bir cron işi izleme hizmetidir. Cron işlerinizden, yedekleme betiklerinizden ve zamanlanmış görevlerinizden gelen HTTP “ping”lerini dinler ve bir check-in zamanında ulaşmadığında sizi uyarır. Resmî Healthchecks Docker görüntüsünden (BSD-3-Clause lisansı) paketlenmiştir. Tek bir kapsayıcıda SQLite veritabanıyla çalışır, harici veritabanı gerekmez. Varsayılan hesap yoktur: Web arayüzündeki Sign up, giriş bağlantısını e-postayla gönderir, bu nedenle uygulama yapılandırmasında çalışan SMTP ayarları gerekir. SMTP yoksa ilk hesabı kapsayıcı içinde manage.py createsuperuser ile oluşturun. E-posta uyarıları da SMTP ayarları gerektirir; yoksa webhook veya diğer entegrasyonları kullanın. Gizli anahtar, upstream varsayılan değeridir: bu örneği yerel ağınızın dışına açıyorsanız yapılandırmaya benzersiz bir SECRET_KEY girin."
+
+[ru-ru]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks — это open-source сервис мониторинга cron-задач. Он принимает HTTP-«пинги» от ваших cron-задач, скриптов резервного копирования и запланированных заданий и уведомляет, если check-in не пришёл по расписанию. Собран из официального Docker-образа Healthchecks (лицензия BSD-3-Clause). Работает в одном контейнере с базой данных SQLite, внешняя база данных не нужна. Учётной записи по умолчанию нет: Sign up в веб-интерфейсе отправляет ссылку для входа по электронной почте, поэтому в конфигурации приложения нужны рабочие настройки SMTP. Без SMTP создайте первую учётную запись командой manage.py createsuperuser внутри контейнера. Для e-mail-оповещений тоже нужны настройки SMTP; без них используйте вебхуки или другие интеграции. Секретный ключ — значение по умолчанию из upstream: задайте уникальный SECRET_KEY в конфигурации, если открываете этот экземпляр за пределы локальной сети."
+
+[pt-pt]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "O Healthchecks é um serviço open source de monitorização de tarefas cron. Escuta os «pings» HTTP das suas tarefas cron, scripts de cópia de segurança e tarefas agendadas, e alerta-o quando um check-in não chega dentro do horário previsto. Empacotado a partir da imagem Docker oficial do Healthchecks (licença BSD-3-Clause). Funciona num único contentor com uma base de dados SQLite, sem necessidade de base de dados externa. Não há conta predefinida: Sign up na interface web envia-lhe um link de início de sessão por e-mail, por isso precisa de definições SMTP funcionais na configuração da aplicação. Sem SMTP, crie a primeira conta com manage.py createsuperuser dentro do contentor. Os alertas por e-mail também precisam de definições SMTP; sem elas, use webhooks ou outras integrações. A chave secreta é o valor predefinido do upstream: defina um SECRET_KEY único na configuração se expuser esta instância para além da sua rede local."
+
+[cs-cz]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks je open-source služba pro monitorování cron úloh. Naslouchá HTTP „pingům“ z vašich cron úloh, zálohovacích skriptů a naplánovaných úloh a upozorní vás, když se check-in nedostaví včas. Zabalen z oficiálního Docker obrazu Healthchecks (licence BSD-3-Clause). Běží v jediném kontejneru s databází SQLite, takže není potřeba externí databáze. Neexistuje žádný výchozí účet: Sign up ve webovém rozhraní posílá přihlašovací odkaz e-mailem, takže vyžaduje funkční nastavení SMTP v konfiguraci aplikace. Bez SMTP vytvořte první účet příkazem manage.py createsuperuser uvnitř kontejneru. E-mailová upozornění také vyžadují nastavení SMTP; bez nich používejte webhooky nebo jiné integrace. Tajný klíč je upstream výchozí hodnota: nastavte jedinečný SECRET_KEY v konfiguraci, pokud tuto instanci zpřístupníte mimo svou místní síť."
+
+[da-dk]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks er en open source-tjeneste til overvågning af cron-jobs. Den lytter efter HTTP-»pings« fra dine cron-jobs, backup-scripts og planlagte opgaver og advarer dig, når et check-in ikke ankommer til tiden. Pakket fra det officielle Healthchecks Docker-image (BSD-3-Clause-licens). Kører i én enkelt container med en SQLite-database, så der er ikke brug for en ekstern database. Der er ingen standardkonto: Sign up i web-UI'en sender dig et loginlink via e-mail og kræver derfor fungerende SMTP-indstillinger i appens konfiguration. Uden SMTP kan du oprette den første konto med manage.py createsuperuser inde i containeren. E-mail-advarsler kræver også SMTP-indstillinger; uden dem kan du bruge webhooks eller andre integrationer. Den hemmelige nøgle er upstream-standardværdien: Angiv en unik SECRET_KEY i konfigurationen, hvis du eksponerer denne instans uden for dit lokale netværk."
+
+[nl-nl]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks is een opensource-service voor het bewaken van cron-taken. Hij luistert naar HTTP-»pings« van je cron-taken, back-upscripts en geplande taken en waarschuwt je wanneer een check-in niet op tijd binnenkomt. Verpakt vanuit de officiële Healthchecks Docker-image (BSD-3-Clause-licentie). Draait in één container met een SQLite-database, dus er is geen externe database nodig. Er is geen standaardaccount: Sign up in de web-UI stuurt je een inloglink per e-mail en heeft daarom werkende SMTP-instellingen nodig in de appconfiguratie. Zonder SMTP maak je het eerste account aan met manage.py createsuperuser in de container. E-mailmeldingen hebben ook SMTP-instellingen nodig; zonder die instellingen gebruik je webhooks of andere integraties. De geheime sleutel is de upstream-standaardwaarde: stel een unieke SECRET_KEY in de configuratie in als je deze instantie buiten je lokale netwerk blootstelt."
+
+[nb-no]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks er en åpen kildekode-tjeneste for overvåking av cron-jobber. Den lytter etter HTTP-«ping» fra cron-jobbene, sikkerhetskopiskriptene og de planlagte oppgavene dine, og varsler deg når en innsjekking ikke kommer i tide. Pakket fra det offisielle Healthchecks Docker-bildet (BSD-3-Clause-lisens). Kjører i én enkelt container med en SQLite-database, så ingen ekstern database trengs. Det finnes ingen standardkonto: Sign up i web-UI-et sender deg en innloggingslenke på e-post og krever derfor fungerende SMTP-innstillinger i appkonfigurasjonen. Uten SMTP oppretter du den første kontoen med manage.py createsuperuser inne i containeren. E-postvarsler krever også SMTP-innstillinger; uten dem bruker du webhooks eller andre integrasjoner. Den hemmelige nøkkelen er upstream-standardverdien: Sett en unik SECRET_KEY i konfigurasjonen hvis du eksponerer denne instansen utenfor det lokale nettverket ditt."
+
+[sv-se]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks är en öppen källkodstjänst för övervakning av cron-jobb. Den lyssnar på HTTP-»pingar« från dina cron-jobb, säkerhetskopieringsskript och schemalagda uppgifter och varnar dig när en incheckning inte kommer i tid. Paketerad från den officiella Healthchecks Docker-avbildningen (BSD-3-Clause-licens). Körs i en enda container med en SQLite-databas, så ingen extern databas behövs. Det finns inget standardkonto: Sign up i webb-UI:t skickar dig en inloggningslänk via e-post och kräver därför fungerande SMTP-inställningar i appkonfigurationen. Utan SMTP skapar du det första kontot med manage.py createsuperuser inne i containern. E-postaviseringar kräver också SMTP-inställningar; utan dem använder du webhooks eller andra integrationer. Den hemliga nyckeln är upstream-standardvärdet: ange en unik SECRET_KEY i konfigurationen om du exponerar den här instansen utanför ditt lokala nätverk."
+
+[el-gr]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Το Healthchecks είναι μια υπηρεσία ανοιχτού κώδικα για την παρακολούθηση εργασιών cron. Ακούει τα HTTP «ping» από τις εργασίες cron, τα σενάρια αντιγράφων ασφαλείας και τις προγραμματισμένες εργασίες σας και σας ειδοποιεί όταν ένα check-in δεν φτάνει στην ώρα του. Συσκευασμένο από την επίσημη εικόνα Docker του Healthchecks (άδεια BSD-3-Clause). Λειτουργεί σε ένα μόνο container με βάση δεδομένων SQLite, οπότε δεν χρειάζεται εξωτερική βάση δεδομένων. Δεν υπάρχει προεπιλεγμένος λογαριασμός: το Sign up στο web UI στέλνει έναν σύνδεσμο σύνδεσης με email, οπότε χρειάζεται λειτουργικές ρυθμίσεις SMTP στη διαμόρφωση της εφαρμογής. Χωρίς SMTP, δημιουργήστε τον πρώτο λογαριασμό με το manage.py createsuperuser μέσα στο container. Οι ειδοποιήσεις email χρειάζονται επίσης ρυθμίσεις SMTP· χωρίς αυτές, χρησιμοποιήστε webhooks ή άλλες ενσωματώσεις. Το μυστικό κλειδί είναι η προεπιλεγμένη τιμή του upstream: ορίστε ένα μοναδικό SECRET_KEY στη διαμόρφωση αν εκθέτετε αυτή την παρουσία πέρα από το τοπικό σας δίκτυο."
+
+[ro-ro]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks este un serviciu open source de monitorizare a sarcinilor cron. Ascultă „ping-urile” HTTP de la sarcinile cron, scripturile de backup și sarcinile programate și vă avertizează atunci când un check-in nu sosește la timp. Împachetat din imaginea Docker oficială Healthchecks (licența BSD-3-Clause). Rulează într-un singur container cu o bază de date SQLite, deci nu este nevoie de o bază de date externă. Nu există un cont implicit: Sign up în interfața web vă trimite un link de autentificare prin e-mail, deci necesită setări SMTP funcționale în configurația aplicației. Fără SMTP, creați primul cont cu manage.py createsuperuser în interiorul containerului. Alertele prin e-mail necesită, de asemenea, setări SMTP; fără ele, folosiți webhookuri sau alte integrări. Cheia secretă este valoarea implicită din upstream: setați un SECRET_KEY unic în configurație dacă expuneți această instanță în afara rețelei locale."
+
+[th-th]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks คือบริการตรวจสอบงาน cron แบบโอเพนซอร์ส ซึ่งรับฟัง HTTP “ping” จากงาน cron สคริปต์สำรองข้อมูล และงานที่กำหนดเวลาไว้ของคุณ แล้วแจ้งเตือนเมื่อการเช็กอินไม่มาตามกำหนด บรรจุจากอิมเมจ Docker อย่างเป็นทางการของ Healthchecks (สัญญาอนุญาต BSD-3-Clause) ทำงานในคอนเทนเนอร์เดียวพร้อมฐานข้อมูล SQLite จึงไม่ต้องใช้ฐานข้อมูลภายนอก ไม่มีบัญชีเริ่มต้น การ Sign up ในเว็บ UI จะส่งลิงก์เข้าสู่ระบบทางอีเมล จึงต้องใช้การตั้งค่า SMTP ที่ใช้งานได้ในการกำหนดค่าของแอป หากไม่มี SMTP ให้สร้างบัญชีแรกด้วย manage.py createsuperuser ภายในคอนเทนเนอร์แทน การแจ้งเตือนทางอีเมลก็ต้องใช้การตั้งค่า SMTP เช่นกัน หากไม่มีให้ใช้ webhook หรือการผสานรวมอื่น คีย์ลับเป็นค่าเริ่มต้นของ upstream โปรดตั้งค่า SECRET_KEY ที่ไม่ซ้ำกันในการกำหนดค่าหากคุณเปิดอินสแตนซ์นี้ออกนอกเครือข่ายท้องถิ่นของคุณ"
+
+[vi-vn]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks là dịch vụ giám sát tác vụ cron mã nguồn mở. Dịch vụ lắng nghe các “ping” HTTP từ các tác vụ cron, tập lệnh sao lưu và tác vụ đã lên lịch của bạn, và cảnh báo khi một lần check-in không đến đúng lịch. Được đóng gói từ image Docker chính thức của Healthchecks (giấy phép BSD-3-Clause). Dịch vụ chạy trong một container duy nhất với cơ sở dữ liệu SQLite, nên không cần cơ sở dữ liệu bên ngoài. Không có tài khoản mặc định: Sign up trong giao diện web sẽ gửi cho bạn một liên kết đăng nhập qua email, vì vậy cần có cài đặt SMTP đang hoạt động trong cấu hình ứng dụng. Nếu không có SMTP, hãy tạo tài khoản đầu tiên bằng manage.py createsuperuser bên trong container. Cảnh báo qua email cũng cần cài đặt SMTP; nếu không có, hãy dùng webhook hoặc các tích hợp khác. Khóa bí mật là giá trị mặc định của upstream: hãy đặt một SECRET_KEY duy nhất trong cấu hình nếu bạn để lộ phiên bản này ra ngoài mạng cục bộ của mình."
+
+[id-id]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks adalah layanan pemantauan tugas cron sumber terbuka. Layanan ini mendengarkan \"ping\" HTTP dari tugas cron, skrip cadangan, dan tugas terjadwal Anda, lalu memperingatkan Anda ketika sebuah check-in tidak tiba sesuai jadwal. Dikemas dari image Docker resmi Healthchecks (lisensi BSD-3-Clause). Berjalan dalam satu container dengan database SQLite, sehingga tidak memerlukan database eksternal. Tidak ada akun default: Sign up di UI web akan mengirimi Anda tautan login melalui email, jadi memerlukan pengaturan SMTP yang berfungsi dalam konfigurasi aplikasi. Tanpa SMTP, buat akun pertama dengan manage.py createsuperuser di dalam container. Peringatan email juga memerlukan pengaturan SMTP; tanpanya, gunakan webhook atau integrasi lainnya. Kunci rahasia adalah nilai default upstream: tetapkan SECRET_KEY yang unik dalam konfigurasi jika Anda mengekspos instans ini di luar jaringan lokal Anda."
+
+[ar-sa]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks is an open-source cron job monitoring service. It listens for HTTP \"pings\" from your cron jobs, backup scripts and scheduled tasks, and alerts you when a check-in does not arrive on schedule. Packaged from the official Healthchecks Docker image (BSD-3-Clause license). It runs in a single container with a SQLite database, so no external database is needed. There is no default account: Sign up in the web UI emails you a login link, so it needs working SMTP settings in the app configuration. Without SMTP, create the first account with manage.py createsuperuser inside the container instead. Email alerts also need SMTP settings; without them, use webhooks or other integrations. The secret key is the upstream default: set a unique SECRET_KEY in the configuration if you expose this instance beyond your local network."
+
+[he-il]
+name = "Healthchecks"
+auth = "__PUBLISHER__"
+descript = "Healthchecks is an open-source cron job monitoring service. It listens for HTTP \"pings\" from your cron jobs, backup scripts and scheduled tasks, and alerts you when a check-in does not arrive on schedule. Packaged from the official Healthchecks Docker image (BSD-3-Clause license). It runs in a single container with a SQLite database, so no external database is needed. There is no default account: Sign up in the web UI emails you a login link, so it needs working SMTP settings in the app configuration. Without SMTP, create the first account with manage.py createsuperuser inside the container instead. Email alerts also need SMTP settings; without them, use webhooks or other integrations. The secret key is the upstream default: set a unique SECRET_KEY in the configuration if you expose this instance beyond your local network."
