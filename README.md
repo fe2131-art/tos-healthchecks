@@ -34,7 +34,7 @@ Guide, Chapter 9 (Docker Development) and contains exactly four files:
 The package runs the **official upstream Docker image**
 `healthchecks/healthchecks:v5.0.3` (multi-architecture: `linux/amd64` +
 `linux/arm64`), pinned to a fixed version tag. The image runs as its
-own system user `hc` by design and stores checks, users, projects and
+own system user `hc` by design; this package runs it as user 999:999 (non-root) and generates a unique SECRET_KEY on first start, stored in the app's data folder (`secret_key.txt`) — the upstream default is never used. It stores checks, users, projects and
 ping history in the SQLite database at `/data/hc.sqlite`, mounted from
 the app's data folder. The image ships its own healthcheck
 (`./fetchstatus.py`, which GETs `/health`); `/health` answers 200
@@ -66,4 +66,4 @@ This packaging is not affiliated with or endorsed by the upstream project; all t
 
 ## Third-party API disclosure
 
-Third-party API disclosure: this packaging adds no third-party API calls, analytics or telemetry of its own. Any external connections are made by the upstream application itself as part of its own features (such as integrations, notifications or update checks that the user configures or enables), sending only the data needed for those features to the destinations involved; see the upstream documentation linked above for details.
+Third-party API disclosure: this package makes no automatic external calls and sends no telemetry; it performs no update checks. Email alerts and login links are sent only through the SMTP server you configure, and webhook or other notification integrations contact only the endpoints you configure. Pings arrive from your own cron jobs; the package itself sends nothing out.

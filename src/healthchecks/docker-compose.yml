@@ -5,13 +5,13 @@ services:
     image: healthchecks/healthchecks:v5.0.3
     container_name: __APP_ID__
     restart: unless-stopped
+    # /data is the image's own data directory (the Dockerfile
+    # creates it and chowns it to the hc user). The SQLite
+    # database lives here as /data/hc.sqlite (see DB_NAME
+    # below), so checks, users and ping history persist across
+    # restarts. Mounting an empty TOS data folder hides
+    # nothing: /data ships empty in the image.
     volumes:
-      # /data is the image's own data directory (the Dockerfile
-      # creates it and chowns it to the hc user). The SQLite
-      # database lives here as /data/hc.sqlite (see DB_NAME
-      # below), so checks, users and ping history persist across
-      # restarts. Mounting an empty TOS data folder hides
-      # nothing: /data ships empty in the image.
       - /Volume1/DockerAppData/__APP_ID__/data:/data
     # Web UI only (gunicorn listens on GUNICORN_PORT, default
     # 8000). The SMTP listener for email-based pings is not
@@ -42,10 +42,13 @@ services:
       # instance under a different host.
       - ALLOWED_HOSTS=*
       - SITE_ROOT=http://localhost:18100
-      # No SECRET_KEY is set: the upstream default ("---")
-      # applies. No baked-in secret. The .lang tells the user to
-      # set a unique SECRET_KEY here if the instance is exposed
-      # beyond the local network.
+      # No SECRET_KEY is set in the environment: the entrypoint
+      # below generates a unique one on first start and stores
+      # it as /data/secret_key.txt (mode 600) in the TOS data
+      # folder, then exports it for the server. On later starts
+      # it reuses that file. No baked-in secret, and the upstream
+      # default ("---") is never used. Keep the file private and
+      # backed up: without it, sessions and signed links break.
       # No EMAIL_HOST is set: outbound email alerts need SMTP
       # settings (EMAIL_HOST, EMAIL_HOST_USER,
       # EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL) added here.
@@ -59,11 +62,26 @@ services:
       # and using Sign up, or with manage.py createsuperuser
       # inside the container, as the upstream docs describe.
       # There is no default password either way.
-    # No user: line. The image runs as its own system user "hc"
-    # by design (USER hc in the Dockerfile; /data is chowned to
-    # it), the same reasoning as Gitea #5 / Stirling-PDF #6 /
-    # Linkding #8: do not force a user the image was not designed
-    # for.
+    # Runs as the image's own system user "hc" (uid 999, USER hc
+    # in the Dockerfile; /data is the image's own data directory).
+    # The user: line is explicit because the 2026-12-14 aarch64
+    # review flagged V1 (no user detected) and the install failed
+    # in the lab: without an explicit user the TOS installer does
+    # not chown the app data folder to hc, so the image's
+    # /data (root-owned 755 in the image) is not writable by hc
+    # and the first-boot migration cannot create hc.sqlite.
+    # With user: 999:999 the installer chowns the data folder to
+    # hc, so migrate, the secret-key file and the SQLite database
+    # all land in the mounted volume. Do not force a user the
+    # image was not designed for; 999:999 IS the image's user.
+    user: "999:999"
+    # First-boot secret generation (review S6, 2026-12-14): the
+    # entrypoint wrapper generates a random SECRET_KEY on first
+    # start, stores it as /data/secret_key.txt (mode 600) and
+    # exports it, then execs the image's own run.sh. The image
+    # is a Python image with /bin/sh and python3, so the
+    # generation runs in-container with no extra tooling.
+    entrypoint: ["sh", "-c", "if [ ! -s /data/secret_key.txt ]; then python3 -c 'import secrets; print(secrets.token_urlsafe(50))' > /data/secret_key.txt && chmod 600 /data/secret_key.txt; fi; SECRET_KEY=$(cat /data/secret_key.txt) exec /opt/healthchecks/run.sh"]
     healthcheck:
       # The image ships its own HEALTHCHECK (./fetchstatus.py,
       # which GETs /health — the endpoint that tests the database
